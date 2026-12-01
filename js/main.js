@@ -4,17 +4,24 @@ import { criarCard, atualizarModal } from "./ui.js";
 const listaPokemon = document.querySelector(".pokemon-list");
 const mensagemCarregamento = document.querySelector("#mensagem-carregamento")
 const mensagemErro = document.querySelector("#mensagem-erro");
+const mensagemNenhumEncontrado = document.querySelector("#mensagem-nenhum-encontrado")
+const botaoCarregarMais = document.querySelector("#btn-carregar-mais");
 let listaCompletaPokemon = [];
 let offset = 0;
+let totalPokemon = 0;
 let listaFavoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
 let mostrarFavoritos = false;
 
 async function carregarPokemon() {
+    botaoCarregarMais.disabled = true;
+    let resultado = [];
+    let ocorreuErro = false;
     try {
         mensagemErro.hidden = true;
         mensagemCarregamento.hidden = false;
         const resposta = await buscarPokemon(offset);
-        const resultado = resposta.results;
+        resultado = resposta.results;
+        totalPokemon = resposta.count;
 
         for (const pokemon of resultado) {
             try{
@@ -31,11 +38,12 @@ async function carregarPokemon() {
 
         return resultado;
     } catch (erro) {
-        mensagemErro.textContent = "Não foi possível carregar os Pokémon. Tente novamente.";
+        ocorreuErro = true;
         mensagemErro.hidden = false;
         console.error(erro.message);
     } finally {
         mensagemCarregamento.hidden = true;
+        botaoCarregarMais.disabled = (resultado.length === 0 && !ocorreuErro) || (offset >= totalPokemon);
     };
 }
 
@@ -70,6 +78,8 @@ function aplicarFiltros() {
         }
     }
 
+    mensagemNenhumEncontrado.hidden = pokemonFiltrados.length !== 0;
+
 }
 
 filtrosTipo.forEach((filtro) => {
@@ -87,8 +97,6 @@ filtrosTipo.forEach((filtro) => {
 campoPesquisa.addEventListener("input", () => {
     aplicarFiltros();     
 })
-
-const botaoCarregarMais = document.querySelector("#btn-carregar-mais");
 
 botaoCarregarMais.addEventListener("click", carregarPokemon)
 

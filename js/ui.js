@@ -41,7 +41,7 @@ export function criarCard(pokemon) {
     const card = document.createElement("div");
     const titulo = document.createElement("h3");
     const imagem = document.createElement("img");
-    const artwork = pokemon.sprites.other["official-artwork"].front_default;
+    const artwork = pokemon.sprites?.other?.["official-artwork"]?.front_default;
     const identificador = document.createElement("p");
     const containerTipos = document.createElement("div")
     const botaoFavorito = document.createElement("button");
@@ -55,8 +55,8 @@ export function criarCard(pokemon) {
         containerTipos.appendChild(tipo);
     });
 
-    imagem.src = artwork;
-    imagem.alt = pokemon.name;
+    if (artwork) {imagem.src = artwork; imagem.alt = pokemon.name;} else {imagem.alt = "Imagem indisponível"}
+    imagem.addEventListener("error", () => {imagem.alt = "Imagem indisponível";});
     imagem.loading = "lazy";
     titulo.textContent = capitalizePokemon(pokemon.name);
     identificador.textContent = `#${String(pokemon.id).padStart(3, "0")}`;
@@ -84,7 +84,7 @@ export function atualizarModal(pokemon) {
     const habilidadesModal = document.querySelector(".habilidades-modal");
     const statsModal = document.querySelector(".stats-modal");
     const tiposModal = document.querySelector(".tipos-modal");
-    const artwork = pokemon.sprites.other["official-artwork"].front_default;
+    const artwork = pokemon.sprites?.other?.["official-artwork"]?.front_default;
     const pesoPokemon = pokemon.weight;
     const alturaPokemon = pokemon.height;
     const habilidadesPokemon = pokemon.abilities;
@@ -106,7 +106,7 @@ export function atualizarModal(pokemon) {
         const statNomeValor = document.createElement("span");
         const statVazio = document.createElement("div");
         const statPreenchido = document.createElement("div");
-        const statPorcentagem = Math.min((statPokemon.base_stat / 150)*100, 100);
+        const statPorcentagem = Math.min((statPokemon.base_stat / 255)*100, 100);
 
         stat.classList.add("stat-item");
         statNomeValor.classList.add("stat-info");
@@ -132,8 +132,9 @@ export function atualizarModal(pokemon) {
     });
 
     tituloModal.textContent = capitalizePokemon(pokemon.name);
-    imagemModal.src = artwork;
-    imagemModal.alt = pokemon.name;
+    if (artwork) {imagemModal.src = artwork; imagemModal.alt = pokemon.name;} else {imagemModal.alt = "Imagem indisponível"}
+    imagemModal.addEventListener("error", () => {imagemModal.alt = "Imagem indisponível";});
+    imagemModal.loading = "lazy";
     pesoModal.textContent = `${pesoPokemon/10} kg`;
     alturaModal.textContent = `${alturaPokemon/10} m`;
 }

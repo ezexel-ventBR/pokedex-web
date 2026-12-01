@@ -4,13 +4,32 @@ import { criarCard, atualizarModal } from "./ui.js";
 const listaPokemon = document.querySelector(".pokemon-list");
 const mensagemCarregamento = document.querySelector("#mensagem-carregamento")
 const mensagemErro = document.querySelector("#mensagem-erro");
+const mensagemAviso = document.querySelector("#mensagem-aviso");
 const mensagemNenhumEncontrado = document.querySelector("#mensagem-nenhum-encontrado")
 const botaoCarregarMais = document.querySelector("#btn-carregar-mais");
+const botaoTema = document.querySelector("#btn-tema");
 let listaCompletaPokemon = [];
 let offset = 0;
 let totalPokemon = 0;
 let listaFavoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+let temaTela = localStorage.getItem("tema");
 let mostrarFavoritos = false;
+
+if (temaTela === "claro") {
+    document.body.classList.add("tema-claro");
+    botaoTema.textContent = "Alternar para tema escuro";
+}
+
+botaoTema.addEventListener("click", () => {
+    document.body.classList.toggle("tema-claro");
+    if (document.body.classList.contains("tema-claro")) {
+        localStorage.setItem("tema", "claro");
+        botaoTema.textContent = "Alternar para tema escuro";
+    } else {
+        localStorage.setItem("tema", "escuro");
+        botaoTema.textContent = "Alternar para tema claro";
+    }
+})
 
 async function carregarPokemon() {
     botaoCarregarMais.disabled = true;
@@ -18,19 +37,33 @@ async function carregarPokemon() {
     let ocorreuErro = false;
     try {
         mensagemErro.hidden = true;
+        mensagemAviso.hidden = true;
         mensagemCarregamento.hidden = false;
+
         const resposta = await buscarPokemon(offset);
+        let houveFalhaDetalhes = false;
+
         resultado = resposta.results;
         totalPokemon = resposta.count;
 
-        for (const pokemon of resultado) {
-            try{
-                const detalhes = await buscarDetalhesPokemon(pokemon.url);
-    
-                listaCompletaPokemon.push(detalhes);
-            } catch (erro) {
-                console.error(erro.message);
+        const promessas = resultado.map((pokemon) => {
+            return buscarDetalhesPokemon(pokemon.url);
+        });
+
+        const resultados = await Promise.allSettled(promessas)
+
+        resultados.forEach((detalhe) => {
+            if (detalhe.status === "fulfilled") {
+                listaCompletaPokemon.push(detalhe.value)
+            } else {
+                houveFalhaDetalhes = true;
+                console.error(detalhe.reason.message);
             }
+        })
+
+        if (houveFalhaDetalhes) {
+            mensagemAviso.textContent = "Atenção, a lista foi carregada, mas não foi possível buscar os detalhes de algum Pokémon.";
+            mensagemAviso.hidden = false;
         }
 
         aplicarFiltros()
@@ -39,15 +72,14 @@ async function carregarPokemon() {
         return resultado;
     } catch (erro) {
         ocorreuErro = true;
+        mensagemErro.textContent = "Não foi possível buscar a lista de Pokémon.";
         mensagemErro.hidden = false;
         console.error(erro.message);
     } finally {
         mensagemCarregamento.hidden = true;
-        botaoCarregarMais.disabled = (resultado.length === 0 && !ocorreuErro) || (offset >= totalPokemon);
+        botaoCarregarMais.disabled = !ocorreuErro && (resultado.length === 0 || offset >= totalPokemon);
     };
 }
-
-carregarPokemon();
 
 const campoPesquisa = document.querySelector("#pesquisa");
 const filtrosTipo = document.querySelectorAll('#secao-filtros input[type="checkbox"]');
@@ -107,6 +139,12 @@ botaoFecharModal.addEventListener("click", () => {
     pokemonModal.close();
 })
 
+pokemonModal.addEventListener("click", (event) => {
+    if (event.target === pokemonModal) {
+        pokemonModal.close();
+    }
+})
+
 listaPokemon.addEventListener("click", (event) => {
     if (event.target.classList.contains("botao-favorito")) {
         const idPokemon = Number(event.target.dataset.id);
@@ -136,3 +174,5 @@ botaoFavoritos.addEventListener("click", () => {
     mostrarFavoritos = !mostrarFavoritos;
     aplicarFiltros();
 })
+
+carregarPokemon();

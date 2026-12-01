@@ -10,7 +10,7 @@
     <header id="header">
         <span>Pokédex</span>
         <button id="btn-favoritos">Favoritos</button>
-        <button id="btn-tema">Alterar tema</button>
+        <button id="btn-tema">Alternar para tema claro</button>
     </header>
     <main>
         <section>
@@ -83,6 +83,7 @@
             <h2>Catálogo de Pokémon</h2>
 
             <p id="mensagem-erro" role="alert"></p>
+            <p id="mensagem-aviso" role="alert"></p>
             <p id="mensagem-carregamento">Carregando Pokémon...</p>
             <p id="mensagem-nenhum-encontrado">Nenhum Pokémon encontrado</p>
             <div class="pokemon-list"></div>
@@ -93,7 +94,7 @@
         <p>Pokédex Web - Projeto Acadêmico</p>
     </footer>
     <dialog id="modal-pokemon">
-        <button id="btn-fechar-modal">X</button>
+        <button id="btn-fechar-modal" aria-label="Fechar modal">X</button>
         <h2 class="titulo-modal">Detalhes do Pokemon</h2>
         <img class="imagem-modal">
         <div class="tipos-modal"></div>

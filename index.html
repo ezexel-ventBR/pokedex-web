@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="header">
+        <span>Pokédex</span>
+        <button id="btn-favoritos">Favoritos</button>
+        <button id="btn-tema">Alterar tema</button>
+    </header>
+    <main>
+        <section>
+            <h1>Explore os Pokémon!</h1>
+        </section>
+        <section id="secao-pesquisa">
+            <label for="pesquisa">Pesquisar Pokémon:</label>
+            <input type="search" id="pesquisa" placeholder="Pesquisar Pokémon...">
+        </section>
+        <section id="secao-filtros">
+            <h2>Filtrar por tipo</h2>
+            <div class="filtros">
+                <label>
+                    <input type="checkbox" value="fire"> Fogo
+                </label>
+                <label>
+                    <input type="checkbox" value="water"> Água
+                </label>
+                <label>
+                    <input type="checkbox" value="grass"> Grama
+                </label>
+                <label>
+                    <input type="checkbox" value="normal"> Normal
+                </label>
+                <label>
+                    <input type="checkbox" value="electric"> Elétrico
+                </label>
+                <label>
+                    <input type="checkbox" value="ice"> Gelo
+                </label>
+                <label>
+                    <input type="checkbox" value="fighting"> Lutador
+                </label>
+                <label>
+                    <input type="checkbox" value="poison"> Veneno
+                </label>
+                <label>
+                    <input type="checkbox" value="ground"> Terra
+                </label>
+                <label>
+                    <input type="checkbox" value="flying"> Voador
+                </label>
+                <label>
+                    <input type="checkbox" value="psychic"> Psíquico
+                </label>
+                <label>
+                    <input type="checkbox" value="bug"> Inseto
+                </label>
+                <label>
+                    <input type="checkbox" value="rock"> Pedra
+                </label>
+                <label>
+                    <input type="checkbox" value="ghost"> Fantasma
+                </label>
+                <label>
+                    <input type="checkbox" value="dragon"> Dragão
+                </label>
+                <label>
+                    <input type="checkbox" value="dark"> Sombrio
+                </label>
+                <label>
+                    <input type="checkbox" value="steel"> Aço
+                </label>
+                <label>
+                    <input type="checkbox" value="fairy"> Fada
+                </label>
+            </div>
+        </section>
+        <section id="secao-catalogo">
+            <h2>Catálogo de Pokémon</h2>
+
+            <p id="mensagem-erro" role="alert"></p>
+            <p id="mensagem-carregamento">Carregando Pokémon...</p>
+            <div class="pokemon-list"></div>
+            <button id="btn-carregar-mais">Carregar mais</button>
+        </section>
+    </main>
+    <footer>
+        <p>Pokédex Web - Projeto Acadêmico</p>
+    </footer>
+    <dialog id="modal-pokemon">
+        <button id="btn-fechar-modal">X</button>
+        <h2 class="titulo-modal">Detalhes do Pokemon</h2>
+        <img class="imagem-modal">
+        <div class="tipos-modal"></div>
+        <div class="stats-modal"></div>
+        <p class="altura-modal"></p>
+        <p class="peso-modal"></p>
+        <div class="habilidades-modal"></div>
+    </dialog>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

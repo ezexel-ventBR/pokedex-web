@@ -7,20 +7,76 @@ body{
     background-color: rgba(20, 20, 20, 0.911);
     color: white;
     font-family: sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 #header{
+    position: relative;
+    z-index: 1;
     background-color: rgba(25, 29, 83, 0.959);
     padding: 20px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 12px;
     align-items: center;
+    font-weight: bold;
+}
+
+#header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 8px;
+    background-color: #111;
+}
+
+#header::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    border: 5px solid #111;
+    border-radius: 50%;
+    background-color: #d8d8d8;
+    z-index: 2;
+}
+
+#header span {
+    margin-right: auto;
+}
+
+#btn-favoritos,
+#btn-tema {
+    padding: 10px 16px;
+    background-color: #252525;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+    min-height: 40px;
+}
+
+#btn-favoritos:hover,
+#btn-tema:hover {
+    background-color: #444;
 }
 
 main{
     padding: 10px;
-    max-width: 90vw;
+    width: 90vw;
     margin: 0 auto;
+    flex: 1;
 }
 
 #secao-pesquisa{
@@ -31,16 +87,86 @@ main{
 }
 
 #pesquisa{
-    height: 40px;
-    padding: 10px;
-    border-radius: 10px;
+    height: 45px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
+    background-color: #303030;
+    color: white;
+    border: 2px solid #555;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#pesquisa:focus {
+    border-color: #5599e8;
+    box-shadow: 0 0 0 3px rgba(85, 153, 232, 0.2);
+}
+
+#pesquisa::placeholder {
+    color: #aaa;
+    opacity: 1;
+}
+
+#secao-filtros {
+    margin: 10px 0 25px;
+}
+
+#modal-filtros {
+    background-color: #252525;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 25px;
     width: 90%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+#modal-filtros::-webkit-scrollbar {
+    display: none;
+}
+
+#modal-filtros::backdrop {
+    background-color: rgba(0, 0, 0, .75);
+}
+
+#titulo-filtros {
+    margin-bottom: 20px;
+}
+
+#btn-abrir-filtros {
+    padding: 11px 22px;
+    background-color: #252525;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#btn-abrir-filtros:hover {
+    background-color: #444;
+    transform: translateY(-2px);
 }
 
 .filtros{
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
+}
+
+.filtros input[type="checkbox"]:focus-visible {
+    outline: 2px solid #36b66a;
+    outline-offset: 3px;
 }
 
 .filtros label {
@@ -60,6 +186,83 @@ main{
     color: #222;
 }
 
+#btn-limpar-filtros {
+    padding: 11px 22px;
+    margin-top: 20px;
+    background-color: #252525;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#btn-limpar-filtros:hover {
+    background-color: #444;
+    transform: translateY(-2px);
+}
+
+.mensagem {
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border-left: 5px solid;
+    font-weight: 500;
+}
+
+.mensagem[hidden] {
+    display: none;
+}
+
+.mensagem.erro {
+    background-color: #512b2b;
+    color: #ffcccc;
+    border-color: #e05252;
+}
+
+.mensagem.aviso {
+    background-color: #514322;
+    color: #ffe5a3;
+    border-color: #e5ad36;
+}
+
+.mensagem.carregamento {
+    background-color: #263b55;
+    color: #c6e0ff;
+    border-color: #5599e8;
+}
+
+.mensagem.carregamento::before {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 3px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mensagem.nenhum-encontrado {
+    background-color: #353535;
+    color: #eeeeee;
+    border-color: #888888;
+}
+
+#secao-catalogo h2 {
+    margin-bottom: 25px;
+}
+
 .pokemon-list{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -67,17 +270,22 @@ main{
 }
 
 .pokemon-card{
-    background-color: rgba(37, 37, 37, 0.911);
+    position: relative;
+    background-color: #252525;
+    border: 1px solid #555;
     padding: 15px;
     border-radius: 12px;
     text-align: center;
-    transition: all 0.5s ease;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.pokemon-card:focus-visible{
+    outline: 3px solid #36b66a;
 }
 
 .pokemon-card:hover{
     transform: scale(1.1);
     background-color: rgb(70, 70, 70);
-    
 }
 
 .pokemon-card img{
@@ -96,26 +304,63 @@ main{
     font-size: 15px;
 }
 
+.botao-favorito {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #222;
+    background-color: #444;
+    color: #ffd700;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.botao-favorito:hover {
+    box-shadow: 0 0 0 2px #ffd9009c;
+    background-color: #666;
+    transform: scale(1.1);
+}
+
+.botao-favorito:focus-visible {
+    outline: 2px solid #ffd700;
+    outline-offset: 3px;
+}
+
 .tipo-pokemon {
-    display: inline-block;
-    padding: 5px 10px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 75px;
+    padding: 8px 10px;
     border-radius: 20px;
     margin: 3px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
+    text-align: center;
     color: white;
 }
 
 .fire {
     background-color: #ee8130;
+    color: #222;
 }
 
 .water {
     background-color: #6390f0;
+    color: #222;
 }
 
 .grass {
     background-color: #7ac74c;
+    color: #222;
 }
 
 .electric {
@@ -134,6 +379,7 @@ main{
 
 .normal   { 
     background-color: #A8A878; 
+    color: #222;
 }
 
 .fighting { 
@@ -147,14 +393,17 @@ main{
 
 .flying   { 
     background-color: #A890F0;  
+    color: #222;
 }
 
 .psychic  { 
     background-color: #F85888; 
+    color: #222;
 }
 
 .bug      { 
     background-color: #A8B820; 
+    color: #222;
 }
 
 .rock     { 
@@ -184,26 +433,20 @@ main{
     color: #222; 
 }
 
-.stat-item {
-    margin: 10px 0;
-}
-
-.stat-info {
-    display: block;
-    margin-bottom: 5px;
-}
-
 #modal-pokemon {
     background-color: #252525;
     color: white;
-    border: none;
-    border-radius: 16px;
+    border: 1px solid #444;
+    border-radius: 18px;
     padding: 25px;
     width: 90%;
     max-width: 550px;
+    max-height: 85vh;
     margin: auto;
+    overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
 }
 
 #modal-pokemon::-webkit-scrollbar {
@@ -214,10 +457,14 @@ main{
     background-color: rgba(0, 0, 0, 0.75);
 }
 
+#btn-fechar-filtros,
 #btn-fechar-modal {
     position: absolute;
     top: 15px;
     right: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: #444;
     color: white;
     border: none;
@@ -229,20 +476,34 @@ main{
     transition: background-color 0.1s ease;
 }
 
+#btn-fechar-filtros:hover,
 #btn-fechar-modal:hover {
     background-color: #e04444b7;
+}
+
+#btn-favoritos:focus-visible,
+#btn-tema:focus-visible,
+#btn-abrir-filtros:focus-visible,
+#btn-fechar-filtros:focus-visible,
+#btn-limpar-filtros:focus-visible,
+#btn-carregar-mais:focus-visible {
+    outline: 3px solid #36b66a;
+    outline-offset: 4px;
 }
 
 #modal-pokemon .titulo-modal {
     padding-right: 35px;
     margin-bottom: 15px;
+    text-align: start;
+    font-size: 24px;
 }
 
 .imagem-modal {
-    display: flex;
-    max-width: 100%;
+    display: block;
     width: 100%;
+    max-width: 280px;
     height: auto;
+    margin: 0 auto;
     object-fit: contain;
 }
 
@@ -252,6 +513,24 @@ main{
     flex-wrap: wrap;
     gap: 8px;
     margin: 10px 0;
+}
+
+.stats-modal {
+    background-color: #303030;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.stat-item {
+    margin: 14px 0;
+}
+
+.stat-info {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
 }
 
 .stat-barra {
@@ -269,6 +548,75 @@ main{
     transition: width 0.4s ease;
 }
 
+.informacoes-basicas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.informacoes-basicas p {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    background-color: #383838;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.habilidades-modal {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.habilidades-modal p {
+    background-color: #383838;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+#btn-carregar-mais {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    margin: 35px auto;
+    padding: 13px 20px;
+    background-color: #252525;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#btn-carregar-mais:hover:not(:disabled) {
+    background-color: #444;
+    transform: translateY(-2px);
+}
+
+#btn-carregar-mais:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+footer {
+    background-color: rgba(25, 29, 83, 0.959);
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
 /* Modo claro */
 
 body.tema-claro {
@@ -276,25 +624,153 @@ body.tema-claro {
     color: #222;
 }
 
+.tema-claro #header {
+    background-color: #e53935;
+    color: white;
+}
+
+.tema-claro #pesquisa {
+    background-color: #fff;
+    color: #222;
+    border-color: #bbb;
+}
+
+.tema-claro #pesquisa:focus {
+    border-color: #3579c5;
+    box-shadow: 0 0 0 3px rgba(53, 121, 197, 0.2);
+}
+
+.tema-claro #pesquisa::placeholder {
+    color: #777;
+}
+
+.tema-claro #modal-filtros {
+    background-color: #f2f2f2;
+    color: #222;
+}
+
+.tema-claro #btn-fechar-filtros,
+.tema-claro #btn-fechar-modal {
+    background-color: #ddd;
+    color: #222;
+}
+
+.tema-claro #btn-fechar-filtros:hover,
+.tema-claro #btn-fechar-modal:hover {
+    background-color: #e04444b7;
+}
+
+.tema-claro .filtros label {
+    background-color: #dadada;
+    border: solid 1px;
+}
+
+.tema-claro .filtros label:has(input[type="checkbox"]:checked){
+    background-color: #afafaf;
+    border: black solid 1px;
+}
+
+.tema-claro #btn-abrir-filtros,
+.tema-claro #btn-limpar-filtros,
+.tema-claro #btn-carregar-mais {
+    background-color: #fff;
+    color: #222;
+    border-color: #bbb;
+}
+
+.tema-claro #btn-abrir-filtros:hover,
+.tema-claro #btn-limpar-filtros:hover,
+.tema-claro #btn-carregar-mais:hover:not(:disabled) {
+    background-color: #e0e0e0;
+}
+
+.tema-claro #btn-limpar-filtros:hover {
+    background-color: #e0e0e0;
+}
+
+.tema-claro .mensagem.erro {
+    background-color: #fce8e8;
+    color: #8b1e1e;
+    border-color: #d93025;
+}
+
+.tema-claro .mensagem.aviso {
+    background-color: #fff3d6;
+    color: #754c00;
+    border-color: #d99a18;
+}
+
+.tema-claro .mensagem.carregamento {
+    background-color: #e5f0fc;
+    color: #174a80;
+    border-color: #3579c5;
+}
+
+.tema-claro .mensagem.nenhum-encontrado {
+    background-color: #e5e5e5;
+    color: #333;
+    border-color: #777;
+}
+
 .tema-claro .pokemon-card {
-    background-color: #cccccce8;
+    background-color: #fff;
+    border-color: #bbb;
 }
 
 .tema-claro .pokemon-card:hover{
-    background-color: #b9b9b9;
+    background-color: #dddddd;
 }
 
 .tema-claro .pokemon-card p{
     color: #161616;
 }
 
+.tema-claro .botao-favorito {
+    box-shadow: 0 0 0 2px #f3f3f3;
+    background-color: #e0e0e0;
+    color: #b8860b;
+}
+
+.tema-claro .botao-favorito:hover {
+    box-shadow: 0 0 0 2px #b8870bbb;
+    background-color: #eeeeee;
+}
+
 .tema-claro #modal-pokemon {
-    background-color: #ffffff;
+    background-color: #fff;
+    color: #222;
+    border-color: #ddd;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.tema-claro .stats-modal {
+    background-color: #eeeeee;
+    border: solid 1px #bbb;
+}
+
+.tema-claro .stats-modal .stat-barra {
+    background-color: #ccc;
+}
+
+.tema-claro .stats-modal .stat-preenchimento {
+    background-color: #36a866;
+}
+
+.tema-claro .informacoes-basicas p {
+    background-color: #eeeeee;
+    border: solid 1px #bbb;
     color: #222;
 }
 
-.tema-claro #modal-pokemon .stat-barra {
-    background-color: #ddd;
+.tema-claro .habilidades-modal p {
+    background-color: #eeeeee;
+    border: solid 1px #bbb;
+    color: #222;
+}
+
+.tema-claro footer {
+    background-color: #e53935;
+    color: white;
 }
 
 /* Responsividade @Media */
@@ -306,6 +782,64 @@ body.tema-claro {
 }
 
 @media (max-width: 480px) {
+    #header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 35px;
+    }
+
+    #header span {
+        width: 100%;
+    }
+
+    #header button {
+        flex: 1;
+    }
+
+    #secao-pesquisa {
+        padding: 12px;
+    }
+
+    #modal-filtros {
+        width: calc(100% - 24px);
+        padding: 18px;
+    }
+
+    #titulo-filtros {
+        padding-right: 25px;
+        font-size: 20px;
+    }
+
+    #btn-fechar-filtros {
+        align-items: start;
+    }
+
+    .filtros {
+        gap: 10px;
+    }
+
+    .filtros label {
+        padding: 7px 10px;
+    }
+
+    #modal-pokemon {
+        width: calc(100% - 24px);
+        padding: 18px;
+    }
+
+    #modal-pokemon .titulo-modal {
+        font-size: 20px;
+    }
+
+    #btn-fechar-modal {
+        align-items: start;
+    }
+
+    .stats-modal {
+        padding: 12px;
+    }
+
+    
     .pokemon-list {
         grid-template-columns: 1fr;
     }

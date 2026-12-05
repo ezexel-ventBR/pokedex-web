@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokédex Web</title>
+    <link rel="icon" type="image/png" href="./imagens/pokeball.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="header">
         <span>Pokédex</span>
-        <button id="btn-favoritos">Favoritos</button>
+        <button id="btn-favoritos" aria-label="Mostrar favoritos">Favoritos</button>
         <button id="btn-tema">Alternar para tema claro</button>
     </header>
     <main>
@@ -21,71 +22,75 @@
             <input type="search" id="pesquisa" placeholder="Pesquisar Pokémon...">
         </section>
         <section id="secao-filtros">
-            <h2>Filtrar por tipo</h2>
-            <div class="filtros">
-                <label>
-                    <input type="checkbox" value="fire"> Fogo
-                </label>
-                <label>
-                    <input type="checkbox" value="water"> Água
-                </label>
-                <label>
-                    <input type="checkbox" value="grass"> Grama
-                </label>
-                <label>
-                    <input type="checkbox" value="normal"> Normal
-                </label>
-                <label>
-                    <input type="checkbox" value="electric"> Elétrico
-                </label>
-                <label>
-                    <input type="checkbox" value="ice"> Gelo
-                </label>
-                <label>
-                    <input type="checkbox" value="fighting"> Lutador
-                </label>
-                <label>
-                    <input type="checkbox" value="poison"> Veneno
-                </label>
-                <label>
-                    <input type="checkbox" value="ground"> Terra
-                </label>
-                <label>
-                    <input type="checkbox" value="flying"> Voador
-                </label>
-                <label>
-                    <input type="checkbox" value="psychic"> Psíquico
-                </label>
-                <label>
-                    <input type="checkbox" value="bug"> Inseto
-                </label>
-                <label>
-                    <input type="checkbox" value="rock"> Pedra
-                </label>
-                <label>
-                    <input type="checkbox" value="ghost"> Fantasma
-                </label>
-                <label>
-                    <input type="checkbox" value="dragon"> Dragão
-                </label>
-                <label>
-                    <input type="checkbox" value="dark"> Sombrio
-                </label>
-                <label>
-                    <input type="checkbox" value="steel"> Aço
-                </label>
-                <label>
-                    <input type="checkbox" value="fairy"> Fada
-                </label>
-            </div>
+            <button id="btn-abrir-filtros">Filtros</button>
+            <dialog id="modal-filtros" aria-labelledby="titulo-filtros">
+                <h2 id="titulo-filtros">Filtrar por tipo</h2>
+                <button id="btn-fechar-filtros" aria-label="Fechar filtros">✖</button>
+                <div class="filtros">
+                    <label>
+                        <input type="checkbox" value="fire"> Fogo
+                    </label>
+                    <label>
+                        <input type="checkbox" value="water"> Água
+                    </label>
+                    <label>
+                        <input type="checkbox" value="grass"> Grama
+                    </label>
+                    <label>
+                        <input type="checkbox" value="normal"> Normal
+                    </label>
+                    <label>
+                        <input type="checkbox" value="electric"> Elétrico
+                    </label>
+                    <label>
+                        <input type="checkbox" value="ice"> Gelo
+                    </label>
+                    <label>
+                        <input type="checkbox" value="fighting"> Lutador
+                    </label>
+                    <label>
+                        <input type="checkbox" value="poison"> Veneno
+                    </label>
+                    <label>
+                        <input type="checkbox" value="ground"> Terra
+                    </label>
+                    <label>
+                        <input type="checkbox" value="flying"> Voador
+                    </label>
+                    <label>
+                        <input type="checkbox" value="psychic"> Psíquico
+                    </label>
+                    <label>
+                        <input type="checkbox" value="bug"> Inseto
+                    </label>
+                    <label>
+                        <input type="checkbox" value="rock"> Pedra
+                    </label>
+                    <label>
+                        <input type="checkbox" value="ghost"> Fantasma
+                    </label>
+                    <label>
+                        <input type="checkbox" value="dragon"> Dragão
+                    </label>
+                    <label>
+                        <input type="checkbox" value="dark"> Sombrio
+                    </label>
+                    <label>
+                        <input type="checkbox" value="steel"> Aço
+                    </label>
+                    <label>
+                        <input type="checkbox" value="fairy"> Fada
+                    </label>
+                </div>
+                <button id="btn-limpar-filtros">Limpar filtros</button>
+            </dialog>
         </section>
         <section id="secao-catalogo">
             <h2>Catálogo de Pokémon</h2>
-
-            <p id="mensagem-erro" role="alert"></p>
-            <p id="mensagem-aviso" role="alert"></p>
-            <p id="mensagem-carregamento">Carregando Pokémon...</p>
-            <p id="mensagem-nenhum-encontrado">Nenhum Pokémon encontrado</p>
+            <p id="mensagem-erro" class="mensagem erro" role="alert" hidden></p>
+            <p id="mensagem-aviso" class="mensagem aviso" role="status" hidden></p>
+            <p id="mensagem-carregamento" class="mensagem carregamento" role="status" hidden>Carregando Pokémon...</p>
+            <p id="mensagem-nenhum-encontrado" class="mensagem nenhum-encontrado" hidden>Nenhum Pokémon encontrado.</p>
             <div class="pokemon-list"></div>
             <button id="btn-carregar-mais">Carregar mais</button>
         </section>
@@ -93,14 +98,16 @@
     <footer>
         <p>Pokédex Web - Projeto Acadêmico</p>
     </footer>
-    <dialog id="modal-pokemon">
-        <button id="btn-fechar-modal" aria-label="Fechar modal">X</button>
-        <h2 class="titulo-modal">Detalhes do Pokemon</h2>
-        <img class="imagem-modal">
+    <dialog id="modal-pokemon" aria-labelledby="titulo-modal">
+        <button id="btn-fechar-modal" aria-label="Fechar modal">✖</button>
+        <h2 class="titulo-modal" id="titulo-modal">Detalhes do Pokemon</h2>
+        <img class="imagem-modal" alt="">
         <div class="tipos-modal"></div>
         <div class="stats-modal"></div>
-        <p class="altura-modal"></p>
-        <p class="peso-modal"></p>
+        <div class="informacoes-basicas">
+            <p class="altura-modal"></p>
+            <p class="peso-modal"></p>
+        </div>
         <div class="habilidades-modal"></div>
     </dialog>
     <script type="module" src="js/main.js"></script>

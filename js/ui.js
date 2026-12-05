@@ -1,3 +1,5 @@
+const imagemModal = document.querySelector(".imagem-modal");
+
 const traducoesTipos = {
     normal: "Normal",
     fire: "Fogo",
@@ -55,7 +57,7 @@ export function criarCard(pokemon) {
         containerTipos.appendChild(tipo);
     });
 
-    if (artwork) {imagem.src = artwork; imagem.alt = pokemon.name;} else {imagem.alt = "Imagem indisponível"}
+    if (artwork) {imagem.src = artwork; imagem.alt = `Imagem do Pokémon ${capitalizePokemon(pokemon.name)}`;} else {imagem.alt = "Imagem indisponível"}
     imagem.addEventListener("error", () => {imagem.alt = "Imagem indisponível";});
     imagem.loading = "lazy";
     titulo.textContent = capitalizePokemon(pokemon.name);
@@ -64,9 +66,12 @@ export function criarCard(pokemon) {
     botaoFavorito.dataset.id = pokemon.id;
     botaoFavorito.classList.add("botao-favorito");
     botaoFavorito.type = "button"
+    botaoFavorito.ariaLabel = "Adicionar aos favoritos"
+    botaoFavorito.ariaPressed = "false";
 
     card.classList.add("pokemon-card");
     card.dataset.id = pokemon.id;
+    card.tabIndex = "0";
     card.appendChild(botaoFavorito);
     card.appendChild(imagem);
     card.appendChild(titulo);
@@ -78,7 +83,6 @@ export function criarCard(pokemon) {
 
 export function atualizarModal(pokemon) {
     const tituloModal = document.querySelector(".titulo-modal");
-    const imagemModal = document.querySelector(".imagem-modal");
     const pesoModal = document.querySelector(".peso-modal");
     const alturaModal = document.querySelector(".altura-modal");
     const habilidadesModal = document.querySelector(".habilidades-modal");
@@ -132,9 +136,12 @@ export function atualizarModal(pokemon) {
     });
 
     tituloModal.textContent = capitalizePokemon(pokemon.name);
-    if (artwork) {imagemModal.src = artwork; imagemModal.alt = pokemon.name;} else {imagemModal.alt = "Imagem indisponível"}
-    imagemModal.addEventListener("error", () => {imagemModal.alt = "Imagem indisponível";});
+    if (artwork) {imagemModal.src = artwork; imagemModal.alt = `Imagem do Pokémon ${capitalizePokemon(pokemon.name)}`;} else {imagemModal.alt = "Imagem indisponível"}
     imagemModal.loading = "lazy";
-    pesoModal.textContent = `${pesoPokemon/10} kg`;
-    alturaModal.textContent = `${alturaPokemon/10} m`;
+    pesoModal.textContent = `Peso: ${pesoPokemon/10} kg`;
+    alturaModal.textContent = `Altura: ${alturaPokemon/10} m`;
 }
+
+imagemModal.addEventListener("error", () => {
+    imagemModal.alt = "Imagem indisponível";
+});
